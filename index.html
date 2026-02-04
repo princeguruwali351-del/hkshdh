@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub - Order Food Online</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🍕 FoodHub</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('menu')">Menu</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a class="cart-icon" onclick="showPage('cart')">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <div class="search-box">
+    <input 
+        type="text"
+        id="searchInput"
+        placeholder="Search for restaurants, cuisines, or dishes..."
+        onkeyup="searchFood()"
+    >
+    <button class="btn btn-primary" onclick="searchFood()">
+        Search
+    </button>
+</div>
+
+
+        <!-- Services Section -->
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span>Why You Choosen FoodHub?</span></h2>
+            </div>
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your food delivered in 30 minutes or less</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Wide Selection</h3>
+                    <p>Choose from 1000+ restaurants and cuisines</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💳</div>
+                    <h3>Easy Payment</h3>
+                    <p>Multiple payment options for your convenience</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Top Rated</h3>
+                    <p>Only the best rated restaurants on our platform</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn hero-cta" onclick="showPage('menu')">
+                    <span>Browse Menu</span>
+                    <span class="hero-cta-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menuPage" class="page">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h3 class="section-title"><span>Our Menu</span></h3>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" onclick="filterMenu(this, 'all')">All</button>
+                <button class="category-btn" onclick="filterMenu(this, 'pizza')">Pizza</button>
+                <button class="category-btn" onclick="filterMenu(this, 'burger')">Burgers</button>
+                <button class="category-btn" onclick="filterMenu(this, 'pasta')">Pasta</button>
+                <button class="category-btn" onclick="filterMenu(this, 'desert')">Deserts</button>
+                <button class="category-btn" onclick="filterMenu(this, 'drinks')">Drinks</button>
+                <button class="category-btn" onclick="filterMenu(this, 'momos_rolls')">Rolls & Momos</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cartPage" class="page">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span>Your Cart</span></h2>
+            </div>
+            <div class="cart-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <div>
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee:</span>
+                            <span>₹40</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Taxes:</span>
+                            <span id="taxes">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                        <button class="checkout-btn" onclick="goToPayment()">
+    Proceed to Checkout
+</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Payment Page -->
+<!-- Payment Page -->
+<div id="paymentPage" class="page">
+    <div class="container">
+        <div class="section-title-wrapper">
+            <h2 class="section-title"><span>Payment</span></h2>
+        </div>
+
+        <div class="payment-box">
+            <h3>Choose Payment Method</h3>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" checked>
+                <span>📱 UPI / Google Pay / PhonePe</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment">
+                <span>💳 Credit / Debit Card</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment">
+                <span>💵 Cash on Delivery</span>
+            </label>
+
+            <div class="payment-total">
+                <p>Total Payable</p>
+                <h2 id="paymentAmount">₹0</h2>
+            </div>
+
+            <button class="pay-btn" onclick="confirmOrder()">
+                Pay Now
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span>About FoodHub</span></h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    FoodHub is your go-to platform for ordering delicious food from the best restaurants in your area. 
+                    We partner with top-rated restaurants to bring you a wide variety of cuisines, all delivered fresh to your doorstep.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Our mission is to make food ordering simple, fast, and enjoyable. Whether you're craving pizza, 
+                    burgers, pasta, or desserts, we've got you covered!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Made with ❤️ for food lovers</p>
+    </footer>
+
+    <script>
+        // Menu Data
+        const menuItems = [
+            // PIZZA (6)
+            { id: 1, name: "Margherita Pizza", category: "pizza", price: 299, image: "images/margharita pizza.jpg", description: "Classic pizza with tomato sauce and mozzarella" },
+            { id: 2, name: "Pepperoni Pizza", category: "pizza", price: 399, image: "images/Pepperoni Pizza.jpg", description: "Loaded with pepperoni and extra cheese" },
+            { id: 3, name: "Veggie Supreme", category: "pizza", price: 349, image: "images/veggie.jpg", description: "Fresh vegetables with Italian herbs" },
+            { id: 13, name: "Farmhouse Pizza", category: "pizza", price: 379, image: "images/farm.png", description: "Loaded with capsicum, onion, tomato & sweet corn" },
+            { id: 14, name: "BBQ Chicken Pizza", category: "pizza", price: 429, image: "images/bbq.jpg", description: "Smoky BBQ chicken with onions and cheese" },
+            { id: 15, name: "Four Cheese Pizza", category: "pizza", price: 449, image: "images/chesse.jpg", description: "Blend of mozzarella, cheddar, gouda & parmesan" },
+
+            // BURGERS (6)
+            { id: 4, name: "Classic Burger", category: "burger", price: 199,image: "images/b1.jpg", description: "Juicy patty with lettuce and tomato" },
+            { id: 5, name: "Cheese Burger", category: "burger", price: 249,image: "images/b2.jpg", description: "Double cheese with special sauce" },
+            { id: 6, name: "Chicken Burger", category: "burger", price: 229,image: "images/b3.jpg", description: "Crispy chicken with mayo and veggies" },
+            { id: 16, name: "Veggie Burger", category: "burger", price: 189,image: "images/b4.jpg", description: "Patty made with fresh veggies & herbs" },
+            { id: 17, name: "Spicy Paneer Burger", category: "burger", price: 219,image: "images/b5.jpg", description: "Spicy paneer tikka patty with mint mayo" },
+            { id: 18, name: "Double Patty Burger", category: "burger", price: 289, image: "images/b6.jpg", description: "Two juicy patties with loaded cheese" },
+
+            // PASTA (7)
+            { id: 7, name: "Alfredo Pasta", category: "pasta", price: 279,image: "images/pasta/p1.jpg", description: "Creamy alfredo sauce with parmesan" },
+            { id: 8, name: "Penne Arrabbiata", category: "pasta", price: 259, image: "images/pasta/p2.jpg", description: "Spicy tomato sauce with garlic" },
+            { id: 9, name: "Carbonara", category: "pasta", price: 299,  image: "images/pasta/p3.jpg", description: "Bacon, eggs, and parmesan cream" },
+            { id: 24, name: "Pesto Penne", category: "pasta", price: 289,image: "images/pasta/p4.jpg", description: "Basil pesto, olive oil and parmesan" },
+            { id: 25, name: "Mac and Cheese", category: "pasta", price: 269,  image: "images/pasta/p5.jpg", description: "Creamy cheesy macaroni baked to perfection" },
+            { id: 26, name: "Lasagna", category: "pasta", price: 339, image: "images/pasta/p6.jpg", description: "Layered pasta with meat, sauce and cheese" },
+            { id: 27, name: "Mushroom White Sauce Pasta", category: "pasta", price: 299, image: "images/pasta/p7.jpg", description: "Pasta tossed in creamy mushroom sauce" },
+
+            // DESSERTS (8)
+            { id: 10, name: "Chocolate Cake", category: "dessert", price: 149, image: "images/desert/c1.jpg", description: "Rich chocolate layered cake" },
+            { id: 11, name: "Ice Cream Sundae", category: "dessert", price: 129,  image: "images/desert/c.jpg", description: "Vanilla ice cream with toppings" },
+            { id: 12, name: "Brownie Delight", category: "dessert", price: 139, image: "images/desert/c3.jpg", description: "Warm brownie with ice cream" },
+            { id: 28, name: "Tiramisu", category: "dessert", price: 189,  image: "images/desert/c5.jpg", description: "Coffee-flavoured Italian dessert" },
+            { id: 29, name: "Gulab Jamun", category: "dessert", price: 119, image: "images/desert/c51.jpg", description: "Soft fried dumplings in sugar syrup" },
+            { id: 30, name: "New York Cheesecake", category: "dessert", price: 209,image: "images/desert/c6.jpg", description: "Creamy cheesecake with biscuit base" },
+            { id: 31, name: "Donut Platter", category: "dessert", price: 179,  image: "images/desert/c7.jpg", description: "Assorted frosted donuts" },
+            { id: 32, name: "Fruit Parfait", category: "dessert", price: 169, image: "images/desert/c8.jpg", description: "Layers of yogurt, fruits & granola" },
+
+            // DRINKS (15)
+            { id: 19, name: "Coke (500ml)", category: "drinks", price: 69,  image: "images/drinks/d1.jpg", description: "Chilled fizzy cola" },
+            { id: 20, name: "Fresh Lime Soda", category: "drinks", price: 79, image: "images/drinks/d2.jpg", description: "Tangy & refreshing sweet lime soda" },
+            { id: 21, name: "Cold Coffee", category: "drinks", price: 119, image: "images/drinks/d3.jpg", description: "Chilled creamy cold coffee" },
+            { id: 22, name: "Mango Shake", category: "drinks", price: 129, image: "images/drinks/d4.jpg", description: "Thick mango shake with ice cream" },
+            { id: 23, name: "Iced Tea", category: "drinks", price: 99,  image: "images/drinks/d5.jpg", description: "Lemon iced tea served chilled" },
+            { id: 33, name: "Orange Juice", category: "drinks", price: 89, image: "images/drinks/d6.jpg", description: "Freshly squeezed orange juice" },
+            { id: 34, name: "Classic Lemonade", category: "drinks", price: 79, image: "images/drinks/d7.jpg", description: "Homemade style lemonade" },
+            { id: 35, name: "Virgin Mojito", category: "drinks", price: 139,  image: "images/drinks/d8.jpg", description: "Mint, lime & soda mocktail" },
+            { id: 36, name: "Hot Coffee", category: "drinks", price: 99,  image: "images/drinks/d9.jpg", description: "Freshly brewed hot coffee" },
+            { id: 37, name: "Masala Chai", category: "drinks", price: 59, image: "images/drinks/chai.jpg", description: "Indian spiced milk tea" },
+            { id: 38, name: "Strawberry Milkshake", category: "drinks", price: 139, image: "images/drinks/berry.jpg", description: "Creamy strawberry shake" },
+            { id: 39, name: "Blueberry Smoothie", category: "drinks", price: 149,  image: "images/drinks/stra.jpg", description: "Yogurt based blueberry smoothie" },
+            { id: 40, name: "Mineral Water (1L)", category: "drinks", price: 39,  image: "images/drinks/d10.jpg", description: "Packaged drinking water" },
+            { id: 41, name: "Energy Drink", category: "drinks", price: 129,  image: "images/drinks/d11.jpg", description: "Caffeinated fizzy energy drink" },
+            { id: 42, name: "Sweet Lassi", category: "drinks", price: 99, image: "images/drinks/d12.jpg", description: "Sweet yogurt-based Punjabi drink" },
+
+            // MOMOS & ROLLS (12)
+            { id: 43, name: "Veg Steamed Momos", category: "momos_rolls", price: 129, image: "images/pasta/momos and rolls/m1.jpg", description: "Soft steamed momos stuffed with veggies" },
+            { id: 44, name: "Chicken Steamed Momos", category: "momos_rolls", price: 159, image: "images/pasta/momos and rolls/m2.jpg", description: "Classic chicken momos served with spicy chutney" },
+            { id: 45, name: "Veg Fried Momos", category: "momos_rolls", price: 149,  image: "images/pasta/momos and rolls/m3.jpg", description: "Crispy fried momos with veg filling" },
+            { id: 46, name: "Tandoori Momos", category: "momos_rolls", price: 179,  image: "images/pasta/momos and rolls/m4.jpg", description: "Chargrilled momos tossed in tandoori masala" },
+            { id: 47, name: "Paneer Stuffed Momos", category: "momos_rolls", price: 169,  image: "images/pasta/momos and rolls/m6.jpg", description: "Soft momos with paneer & herb filling" },
+            { id: 48, name: "Cheese Burst Momos", category: "momos_rolls", price: 189,  image: "images/pasta/momos and rolls/m61.jpg", description: "Momos filled with gooey molten cheese" },
+            { id: 49, name: "Classic Veg Roll", category: "momos_rolls", price: 129,  image: "images/pasta/momos and rolls/r1.jpg", description: "Veggies wrapped in soft roomali roti" },
+            { id: 50, name: "Paneer Tikka Roll", category: "momos_rolls", price: 159, image: "images/pasta/momos and rolls/r2.jpg", description: "Paneer tikka with mint chutney in a roll" },
+            { id: 51, name: "Chicken Kathi Roll", category: "momos_rolls", price: 179, image: "images/pasta/momos and rolls/r3.jpg", description: "Spiced chicken wrapped with onions & sauces" },
+            { id: 52, name: "Egg Roll", category: "momos_rolls", price: 139, image: "images/pasta/momos and rolls/r5.jpg", description: "Paratha layered with egg and veggies" },
+            { id: 53, name: "Schezwan Veg Roll", category: "momos_rolls", price: 149, image: "images/pasta/momos and rolls/r6.jpg", description: "Spicy Schezwan tossed veggies in a roll" },
+            { id: 54, name: "Peri Peri Chicken Roll", category: "momos_rolls", price: 189,image: "images/pasta/momos and rolls/new.jpg", description: "Peri peri marinated chicken roll" }
+        ];
+
+        let cart = [];
+
+        // Initialize menu
+        function initMenu() {
+            displayMenu(menuItems);
+        }
+
+        // Display menu items
+        function displayMenu(items) {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = items.map(item => `
+                <div class="menu-item">
+                    <div class="menu-image" style="background-image: url('${item.image || ""}');">
+                        ${item.emoji || ""}
+                    </div>
+                    <div class="menu-details">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="menu-footer">
+                            <span class="price">₹${item.price}</span>
+                            <button class="add-to-cart" onclick="addToCart(${item.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter menu
+        function filterMenu(button, category) {
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const filtered = category === 'all'
+                ? menuItems
+                : menuItems.filter(item => item.category === category);
+            displayMenu(filtered);
+        }
+
+        // Add to cart
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            updateCartCount();
+            alert(`${item.name} added to cart!`);
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Display cart
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious items to get started!</p>
+                        <button class="btn btn-secondary" onclick="showPage('menu')" style="margin-top: 1rem;">Browse Menu</button>
+                    </div>
+                `;
+                updateCartSummary();
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.emoji}</div>
+                    <div class="cart-item-details">
+                        <h3>${item.name}</h3>
+                        <p>₹${item.price} each</p>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span style="padding: 0 1rem;">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <div style="font-weight: bold; min-width: 80px; text-align: right;">₹${item.price * item.quantity}</div>
+                    <span class="remove-btn" onclick="removeFromCart(${item.id})">×</span>
+                </div>
+            `).join('');
+
+            updateCartSummary();
+        }
+
+        // Update quantity
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(itemId);
+                } else {
+                    displayCart();
+                    updateCartCount();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(i => i.id !== itemId);
+            displayCart();
+            updateCartCount();
+        }
+
+        // Update cart summary
+        function updateCartSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const taxes = Math.round(subtotal * 0.05);
+            const deliveryFee = cart.length > 0 ? 40 : 0;
+            const total = subtotal + taxes + deliveryFee;
+
+            document.getElementById('subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('taxes').textContent = `₹${taxes}`;
+            document.getElementById('total').textContent = `₹${total}`;
+        }
+
+        // Show page
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            if (pageName === 'home') {
+                document.getElementById('homePage').classList.add('active');
+            } else if (pageName === 'menu') {
+                document.getElementById('menuPage').classList.add('active');
+            } else if (pageName === 'cart') {
+                document.getElementById('cartPage').classList.add('active');
+                displayCart();
+            } else if (pageName === 'about') {
+                document.getElementById('aboutPage').classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+            } else {
+                alert('Order placed successfully! Your food will be delivered soon. 🎉');
+                cart = [];
+                updateCartCount();
+                showPage('home');
+            }
+        }
+
+        // Initialize
+        initMenu();
+
+        
+
+    function goToPayment() {
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const taxes = Math.round(subtotal * 0.05);
+        const total = subtotal + taxes + 40;
+
+        document.getElementById("paymentAmount").innerText = "₹" + total;
+
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById("paymentPage").classList.add("active");
+
+        window.scrollTo(0, 0);
+    }
+
+    function confirmOrder() {
+        alert("✅ Payment Successful!\nYour order has been placed.");
+
+        cart = [];
+        updateCartCount();
+        showPage("home");
+    }
+
+    // Initialize
+    initMenu();
+    function searchFood() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+    const filteredItems = menuItems.filter(item =>
+        item.name.toLowerCase().includes(keyword) ||
+        item.category.toLowerCase().includes(keyword) ||
+        item.description.toLowerCase().includes(keyword)
+    );
+
+    showPage("menu");       // menu page open hoga
+    displayMenu(filteredItems); // filtered items show honge
+}
+
+
+
+    </script>
+</body>
+</html>
